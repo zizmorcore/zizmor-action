@@ -43,8 +43,6 @@ output() {
     echo "${1}=${2}" >> "${GITHUB_OUTPUT}"
 }
 
-[[ "${RUNNER_OS}" != "Linux" ]] && warn "Unsupported runner OS: ${RUNNER_OS}"
-
 output="${RUNNER_TEMP}/zizmor"
 
 arguments=()
