@@ -25,8 +25,10 @@ jobs:
           - ubuntu-24.04-arm
           - ubuntu-slim
           - ubuntu-22.04
-          - macos-latest
-          - windows-latest
+          # Currently hopelessly backlogged.
+          # - macos-latest
+          # https://github.com/actions/runner-images/issues/15504
+          # - windows-latest
     runs-on: ${{ matrix.os }}
     permissions:
       security-events: write
@@ -293,6 +295,6 @@ jobs:
     steps:
       - name: check test jobs
         if: (github.event_name != 'pull_request') || !github.event.pull_request.head.repo.fork
-        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+        uses: re-actors/alls-green@v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}
