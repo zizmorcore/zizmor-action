@@ -25,7 +25,8 @@ jobs:
           - ubuntu-24.04-arm
           - ubuntu-slim
           - ubuntu-22.04
-          - macos-latest
+          # Currently hopelessly backlogged.
+          # - macos-latest
           # https://github.com/actions/runner-images/issues/15504
           # - windows-latest
     runs-on: ${{ matrix.os }}
